@@ -8,7 +8,7 @@ A comprehensive MERN-stack application integrated with a Python-based Machine Le
 
 ### 🌾 Prediction Modules
 - **Crop Yield Prediction**: Predicts yield and total production based on area, rainfall, fertilizer, pesticide usage, soil type, and season.
-- **Market Price Prediction**: Forecasts crop prices (₹ per ton) based on historical trends, state, and environmental factors.
+
 
 ### 🛠️ Agricultural Management
 - **Fertilizer Recommendations**: Personalized suggestions for optimal crop growth.
@@ -82,7 +82,7 @@ npm run dev
 ## 📡 API Endpoints (ML Service)
 
 - `POST /predict`: Predicts crop yield and production.
-- `POST /predict-price`: Forecasts crop market prices.
+
 
 ---
 
