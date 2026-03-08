@@ -118,7 +118,7 @@ const Login = () => {
                                             Remember Me
                                         </label>
                                     </div>
-                                    <Link to="/forgot-password" className="small text-decoration-none text-success fw-bold">Forgot Password?</Link>
+                                    {/* <Link to="/forgot-password" state={{ email: formData.identifier }} className="small text-decoration-none text-success fw-bold">Forgot Password?</Link> */}
                                 </div>
 
                                 <div className="d-grid gap-2">

@@ -36,9 +36,9 @@ const Register = () => {
     const checkPasswordStrength = (password) => {
         if (password.length === 0) {
             setPasswordStrength('');
-        } else if (password.length < 6) {
+        } else if (password.length < 8 || !password.match(/[A-Z]/) || !password.match(/[!@#$%^&*(),.?":{}|<>]/)) {
             setPasswordStrength('Weak');
-        } else if (password.match(/[a-z]/) && password.match(/[A-Z]/) && password.match(/[0-9]/) && password.length >= 8) {
+        } else if (password.match(/[a-z]/) && password.match(/[A-Z]/) && password.match(/[0-9]/) && password.match(/[!@#$%^&*(),.?":{}|<>]/) && password.length >= 10) {
             setPasswordStrength('Strong');
         } else {
             setPasswordStrength('Medium');
@@ -60,7 +60,19 @@ const Register = () => {
         }
         if (!formData.location) tempErrors.location = "Location is required";
         if (!formData.crop) tempErrors.crop = "Please select a preferred crop";
-        if (!formData.password) tempErrors.password = "Password is required";
+
+        if (!formData.password) {
+            tempErrors.password = "Password is required";
+        } else {
+            if (formData.password.length < 8) {
+                tempErrors.password = "Password must be at least 8 characters long";
+            } else if (!/[A-Z]/.test(formData.password)) {
+                tempErrors.password = "Password must include at least one capital letter";
+            } else if (!/[!@#$%^&*(),.?":{}|<>]/.test(formData.password)) {
+                tempErrors.password = "Password must include at least one special character";
+            }
+        }
+
         if (formData.password !== formData.confirmPassword) {
             tempErrors.confirmPassword = "Passwords do not match";
         }

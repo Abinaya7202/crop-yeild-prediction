@@ -31,6 +31,14 @@ const UserSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    resetOTP: {
+        type: String,
+        default: null
+    },
+    resetOTPExpires: {
+        type: Date,
+        default: null
+    },
     createdAt: {
         type: Date,
         default: Date.now
